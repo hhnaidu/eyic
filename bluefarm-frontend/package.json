@@ -23,8 +23,13 @@
   "devDependencies": {
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "typescript": "^5.9.3"
+    // react-scripts@5 only supports TS 4.x; downgrade to avoid peer conflict
+    "typescript": "^4.9.5"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+
   "browserslist": {
     "production": [
       ">0.2%",

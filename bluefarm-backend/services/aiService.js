@@ -2,6 +2,16 @@ const BASE_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || process.env.GEMINI_T
 const MAX_RETRIES = Number(process.env.AI_MAX_RETRIES || process.env.GEMINI_MAX_RETRIES || 2);
 const AI_PROVIDER = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
 
+// Validate AI provider configuration at startup
+function validateAIConfig() {
+  if (AI_PROVIDER === 'gemini' && !process.env.GEMINI_API_KEY) {
+    console.warn('WARNING: GEMINI_API_KEY not set. AI advisor/diagnosis/generator features will fail.');
+  }
+  if (AI_PROVIDER === 'deepseek' && !process.env.DEEPSEEK_API_KEY) {
+    console.warn('WARNING: DEEPSEEK_API_KEY not set. AI advisor/market-enrich features will fail.');
+  }
+}
+
 function unsupportedFeature(feature) {
   const err = new Error(`${feature} is not supported for AI_PROVIDER=${AI_PROVIDER}`);
   err.code = 'AI_UNSUPPORTED_PROVIDER_FEATURE';
@@ -222,4 +232,5 @@ module.exports = {
   diagnosis,
   generator,
   marketEnrich,
+  validateAIConfig,
 };

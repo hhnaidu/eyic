@@ -9,6 +9,7 @@ const db = require('./config/db');
 const requestLogger = require('./middleware/requestLogger');
 const auth = require('./middleware/auth');
 const { JWT_FALLBACK } = require('./utils/jwt');
+const { validateAIConfig } = require('./services/aiService');
 
 const authRoutes = require('./routes/auth');
 const sensorRoutes = require('./routes/sensors');
@@ -43,7 +44,7 @@ app.use(morgan(process.env.MORGAN_FORMAT || 'combined'));
 // basic rate limiter
 app.use(
   rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
+    windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 15 * 60 * 1000,
     max: parseInt(process.env.RATE_LIMIT_MAX, 10) || 100,
     standardHeaders: true,
     legacyHeaders: false,
@@ -107,6 +108,7 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
+  validateAIConfig();
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });

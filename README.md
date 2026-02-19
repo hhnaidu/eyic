@@ -89,6 +89,16 @@ Stop it with:
 npm run deploy:stop
 ```
 
+## Cloud Deployment (Railway + Vercel)
+
+For production deployment to Railway (backend) and Vercel (frontend), see **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
+
+This includes:
+- Environment variable setup
+- Step-by-step Railway backend deployment
+- Step-by-step Vercel frontend deployment
+- Troubleshooting and monitoring
+
 ## API Summary
 
 ### Auth
