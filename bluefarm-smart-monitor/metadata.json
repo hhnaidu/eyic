@@ -1,0 +1,9 @@
+
+{
+  "name": "BlueFarm Smart Monitor",
+  "description": "A comprehensive AI-powered aquaculture monitoring dashboard for fish farmers, featuring real-time diagnostics, market grounding, and intelligent advisory.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

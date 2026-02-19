@@ -1,0 +1,16 @@
+{
+  "name": "bluefarm-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm --prefix bluefarm-backend run dev\" \"npm --prefix bluefarm-smart-monitor run dev\"",
+    "dev:backend": "npm --prefix bluefarm-backend run dev",
+    "dev:smart": "npm --prefix bluefarm-smart-monitor run dev",
+    "build": "npm --prefix bluefarm-smart-monitor run build",
+    "deploy:local": "bash scripts/deploy-local.sh",
+    "deploy:stop": "bash scripts/stop-local.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.11"
+  }
+}
